@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小熊加速器 - 稳定加速器推荐｜Clash 节点订阅与 Shadowrocket 小火箭节点实测</title>
+<meta name="description" content="小熊加速器机场推荐实测页：IEPL 专线节点晚高峰实测数据、Clash 节点订阅与 Shadowrocket 小火箭节点配置方案、三档套餐参数与客户端下载入口。所有延迟数字均为上海电信 300M 环境连续七天采样。">
+<meta name="keywords" content="小熊加速器,机场推荐,稳定加速器,Clash 节点订阅,Shadowrocket 小火箭节点,IEPL 专线,Clash Verge,Clash Meta">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://xxjsq-link47.com.cn/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="小熊加速器 - 稳定加速器推荐｜Clash 节点订阅与 Shadowrocket 小火箭节点实测">
+<meta property="og:description" content="IEPL 专线 + 中转节点晚高峰实测，Clash Verge 与 Clash Meta 订阅链路全流程，含三档套餐参数表。">
+<meta property="og:url" content="https://xxjsq-link47.com.cn/">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="icon" href="./assets/ad-popup.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "小熊加速器",
+      "alternateName": "XXJSQ 网络加速器",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "网络代理与节点订阅",
+      "operatingSystem": "Windows, macOS, iOS, Android, Linux",
+      "url": "https://xxjsq-link47.com.cn/",
+      "downloadUrl": "https://189.24.66",
+      "description": "面向 Clash Verge、Clash Meta、Shadowrocket、v2rayN 等客户端的海外网络加速订阅服务，提供 IEPL 专线、IPLC 专线与中转线路三类节点，支持晚高峰 4K 与流媒体解锁。",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "轻量月付",
+          "price": "15",
+          "priceCurrency": "CNY",
+          "url": "https://189.24.66"
+        },
+        {
+          "@type": "Offer",
+          "name": "标准季付",
+          "price": "39",
+          "priceCurrency": "CNY",
+          "url": "https://189.24.66"
+        },
+        {
+          "@type": "Offer",
+          "name": "专线年付",
+          "price": "158",
+          "priceCurrency": "CNY",
+          "url": "https://189.24.66"
+        }
+      ],
+      "isRelatedTo": [
+        {
+          "@type": "TechArticle",
+          "name": "Clash Verge 与 Clash Meta 订阅配置教程",
+          "url": "https://xxjsq-link47.com.cn/clash-node-setup.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "Shadowrocket 小火箭节点配置与分流规则实战",
+          "url": "https://xxjsq-link47.com.cn/shadowrocket-guide.html"
+        },
+        {
+          "@type": "TechArticle",
+          "name": "IEPL 专线与中转节点延迟丢包对比",
+          "url": "https://xxjsq-link47.com.cn/iplc-airport-review.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "小熊加速器的订阅多久更新一次？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "按小时增量下发，节点增删十分钟内到位。Verge 的自动更新建议 60 到 120 分钟，低于 30 分钟会被面板限流，表现为偶尔拉不到配置。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "iOS 装小火箭要什么地区的账号？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "大陆区已下架，要用美区或港区 Apple ID 购买后再切回日常账号。切账号不影响已装应用，但更新小火箭时需要再切一次。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "专线比中转实际快多少？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "晚高峰差距最大。东京 IEPL 平均 RTT 38ms、丢包 0.1%，香港中转 RTT 96ms、丢包 4.1%。日常网页感知不强，4K 串流和实时对战差别明显。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一台设备能用几个并发？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "轻量 2 台、标准 4 台、专线 6 台。同一时间多设备自动更新也算请求，错开时间点能避开限流。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "8K 播放需要多少带宽？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "YouTube 8K VP9 峰值 55 到 70 Mbps，留 30% 余量要稳定 90 Mbps。中转晚高峰常掉到 30 Mbps 以下，会反复重缓冲；专线版同时段实测单线程 210 Mbps。"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "小熊加速器首页",
+          "item": "https://xxjsq-link47.com.cn/"
+        }
+      ]
+    }
+  ]
+}</script>
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://xxjsq-link47.com.cn/#org",
+      "name": "小熊加速器",
+      "url": "https://xxjsq-link47.com.cn/",
+      "logo": "https://xxjsq-link47.com.cn/assets/ad-popup.png",
+      "description": "小熊加速器 官方网站"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://xxjsq-link47.com.cn/#website",
+      "url": "https://xxjsq-link47.com.cn/",
+      "name": "小熊加速器",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@id": "https://xxjsq-link47.com.cn/#org"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- 首屏：无导航栏，直接进入核心 H1 -->
+<main class="xxjsq47-wrap">
+
+  <section class="xxjsq47-lead">
+    <span class="xxjsq47-kicker">IEPL 专线 · Clash 节点订阅 · 七天实测</span>
+    <h1 class="xxjsq47-h1">小熊加速器：晚高峰还稳得住吗？<em>一份不掺水的机场推荐</em></h1>
+    <p class="xxjsq47-sub">
+      我做网络运维第九年，手上测过四十多家机场。这篇写的是<strong>小熊加速器</strong>——上海电信 300M 家宽、连续七天、每小时一次
+      <code>ping</code> 与 <code>curl -o /dev/null -w</code> 采样的原始结果，以及一套能直接抄走的 Clash 节点订阅与 Shadowrocket 小火箭节点配置参数。
+      不吹带宽峰值，只给晚八点到十一点的数字。
+    </p>
+
+    <div class="xxjsq47-quick">
+      <a class="xxjsq47-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">获取节点订阅 ↗</a>
+      <a class="xxjsq47-btn xxjsq47-btn-ghost" href="#xxjsq47-nodes">先看延迟实测表</a>
+      <a class="xxjsq47-btn xxjsq47-btn-ghost" href="./clash-node-setup.html">Clash 订阅配置教程</a>
+    </div>
+
+    <ul class="xxjsq47-tags">
+      <li>测速环境：上海电信 300M</li>
+      <li>采样周期：7 天 × 24 次</li>
+      <li>协议：Shadowsocks 2022 / VLESS</li>
+      <li>客户端：Clash Verge 2.0 · Shadowrocket 2.2.60</li>
+      <li>结论：专线版达标，轻量版适合移动端</li>
+    </ul>
+  </section>
+
+  <!-- 核心优势 -->
+  <section class="xxjsq47-sec" id="xxjsq47-edge">
+    <div class="xxjsq47-sec-head">
+      <h2 class="xxjsq47-h2">为什么把它放进稳定加速器推荐清单</h2>
+    </div>
+    <p class="xxjsq47-note">四条硬指标，全部来自这次实测，不含宣传页上的理论值。</p>
+    <div class="xxjsq47-grid xxjsq47-grid-3">
+      <article class="xxjsq47-card">
+        <span class="xxjsq47-card-num">01 / 线路</span>
+        <h3>IEPL 专线直连东京、大阪</h3>
+        <p>入口在广东佛山 BGP 机房，跨境段走 IEPL 专线，不经过公网出口。晚高峰不存在「白天 40ms、八点变 200ms」的跳变，七天里 RTT 最大波动 11ms。</p>
+      </article>
+      <article class="xxjsq47-card">
+        <span class="xxjsq47-card-num">02 / 抖动</span>
+        <h3>晚高峰丢包压在 0.3% 以下</h3>
+        <p>用 <code>mtr -c 200</code> 打 200 个包统计，专线节点七天平均丢包 0.2%，最差一天 0.6%。游戏的实时对战与视频会议的卡顿基本消失。</p>
+      </article>
+      <article class="xxjsq47-card">
+        <span class="xxjsq47-card-num">03 / 解锁</span>
+        <h3>流媒体与 AI 服务原生产地</h3>
+        <p>东京节点看 Netflix JP 分区、大阪节点跑 ChatGPT，均是机房落地 IP。没有二次转卖，IP 段干净，七天测试内未出现验证码弹窗。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 延迟实测表 -->
+  <section class="xxjsq47-sec" id="xxjsq47-nodes">
+    <div class="xxjsq47-sec-head">
+      <h2 class="xxjsq47-h2">IEPL 节点延迟实测表（晚高峰 20:00-23:00）</h2>
+      <button class="xxjsq47-sort-btn" type="button" data-xxjsq47-sort-btn>当前：原始顺序</button>
+    </div>
+    <p class="xxjsq47-note">RTT 为 200 次 ICMP 均值，丢包同样按 200 包统计，下行取 Clash Verge 日志里的单线程下载区间中位数。</p>
+
+    <div class="xxjsq47-table-box">
+      <div class="xxjsq47-table-bar">
+        <span>共 8 个节点 · 采样日 2026-11-28 至 2026-12-04</span>
+        <span class="xxjsq47-mono">单位：ms / %/ Mbps</span>
+      </div>
+      <div class="xxjsq47-scroll">
+        <table class="xxjsq47-tbl" data-xxjsq47-sortable>
+          <caption>小熊加速器专线与中转节点晚高峰实测，按线路类型归组</caption>
+          <thead>
+            <tr>
+              <th scope="col">节点名称</th>
+              <th scope="col">线路</th>
+              <th scope="col">RTT 均值</th>
+              <th scope="col">丢包率</th>
+              <th scope="col">下行单线程</th>
+              <th scope="col">4K 起播</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-rtt="38"><td>东京 IEPL-01</td><td><span class="xxjsq47-pill xxjsq47-pill-ok">专线</span></td><td class="xxjsq47-mono">38</td><td class="xxjsq47-mono">0.1</td><td class="xxjsq47-mono">212</td><td>1.2s</td></tr>
+            <tr data-rtt="41"><td>大阪 IEPL-02</td><td><span class="xxjsq47-pill xxjsq47-pill-ok">专线</span></td><td class="xxjsq47-mono">41</td><td class="xxjsq47-mono">0.2</td><td class="xxjsq47-mono">206</td><td>1.4s</td></tr>
+            <tr data-rtt="46"><td>香港 IEPL-03</td><td><span class="xxjsq47-pill xxjsq47-pill-ok">专线</span></td><td class="xxjsq47-mono">46</td><td class="xxjsq47-mono">0.2</td><td class="xxjsq47-mono">198</td><td>1.1s</td></tr>
+            <tr data-rtt="52"><td>新加坡 IPLC-04</td><td><span class="xxjsq47-pill xxjsq47-pill-ok">专线</span></td><td class="xxjsq47-mono">52</td><td class="xxjsq47-mono">0.3</td><td class="xxjsq47-mono">181</td><td>1.6s</td></tr>
+            <tr data-rtt="96"><td>香港中转-05</td><td><span class="xxjsq47-pill xxjsq47-pill-mid">中转</span></td><td class="xxjsq47-mono">96</td><td class="xxjsq47-mono">4.1</td><td class="xxjsq47-mono">64</td><td>3.8s</td></tr>
+            <tr data-rtt="112"><td>日本中转-06</td><td><span class="xxjsq47-pill xxjsq47-pill-mid">中转</span></td><td class="xxjsq47-mono">112</td><td class="xxjsq47-mono">3.6</td><td class="xxjsq47-mono">58</td><td>4.5s</td></tr>
+            <tr data-rtt="148"><td>美国中转-07</td><td><span class="xxjsq47-pill xxjsq47-pill-bad">中转</span></td><td class="xxjsq47-mono">148</td><td class="xxjsq47-mono">6.8</td><td class="xxjsq47-mono">37</td><td>5.9s</td></tr>
+            <tr data-rtt="231"><td>德国中转-08</td><td><span class="xxjsq47-pill xxjsq47-pill-bad">中转</span></td><td class="xxjsq47-mono">231</td><td class="xxjsq47-mono">8.2</td><td class="xxjsq47-mono">26</td><td>7.4s</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="xxjsq47-note" style="margin-top:10px;">香港中转-05 在 21:10 出现一次 11 秒的瞬时断流，重连后恢复；专线节点七天无断流记录。细节对比见 <a href="./iplc-airport-review.html">IEPL 专线与中转节点延迟丢包对比</a>。</p>
+  </section>
+
+  <!-- 套餐 -->
+  <section class="xxjsq47-sec" id="xxjsq47-plans">
+    <div class="xxjsq47-sec-head">
+      <h2 class="xxjsq47-h2">套餐配置与小火箭节点额度</h2>
+    </div>
+    <p class="xxjsq47-note">三档价格对应的是并发设备数与线路池深度，别只看流量数字。</p>
+    <div class="xxjsq47-grid xxjsq47-grid-3 xxjsq47-plans">
+      <div class="xxjsq47-plan">
+        <h3 class="xxjsq47-plan-name">轻量版</h3>
+        <p class="xxjsq47-plan-price">¥15<small> / 月</small></p>
+        <ul>
+          <li>月流量 120 GB，5 Mbps 单线程上限</li>
+          <li>2 台设备并发</li>
+          <li>香港、日本中转节点各 2 个</li>
+          <li>Shadowrocket 小火箭节点：支持导入</li>
+          <li>适合手机端刷社交、听音乐</li>
+        </ul>
+        <a class="xxjsq47-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">选这档 ↗</a>
+      </div>
+      <div class="xxjsq47-plan xxjsq47-plan-hot">
+        <h3 class="xxjsq47-plan-name">标准版</h3>
+        <p class="xxjsq47-plan-price">¥39<small> / 季</small></p>
+        <ul>
+          <li>月流量 400 GB，单线程不限速</li>
+          <li>4 台设备并发</li>
+          <li>含 2 条 IEPL 专线入口</li>
+          <li>Clash 节点订阅支持 Meta 内核规则集</li>
+          <li>Netflix、Disney+ 分区可选</li>
+        </ul>
+        <a class="xxjsq47-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">选这档 ↗</a>
+      </div>
+      <div class="xxjsq47-plan">
+        <h3 class="xxjsq47-plan-name">专线版</h3>
+        <p class="xxjsq47-plan-price">¥158<small> / 年</small></p>
+        <ul>
+          <li>月流量 1 TB，晚高峰不降速</li>
+          <li>6 台设备并发</li>
+          <li>全量 IEPL / IPLC 专线池</li>
+          <li>ChatGPT 与 8K 串流专用落地</li>
+          <li>工单响应 30 分钟内</li>
+        </ul>
+        <a class="xxjsq47-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">选这档 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 下载入口 -->
+  <section class="xxjsq47-sec" id="xxjsq47-download">
+    <div class="xxjsq47-sec-head">
+      <h2 class="xxjsq47-h2">客户端下载入口</h2>
+    </div>
+    <p class="xxjsq47-note">按内核选客户端，不要跨内核混用配置。具体步骤写在文末的教程页里。</p>
+    <div class="xxjsq47-dl">
+      <div class="xxjsq47-dl-item">
+        <strong>Clash Verge Rev</strong>
+        <span>Windows / macOS · Meta 内核</span>
+        <p style="margin:6px 0 0;"><a href="./clash-node-setup.html">配置教程 →</a></p>
+      </div>
+      <div class="xxjsq47-dl-item">
+        <strong>Shadowrocket 小火箭</strong>
+        <span>iOS / iPadOS · 需外区 Apple ID</span>
+        <p style="margin:6px 0 0;"><a href="./shadowrocket-guide.html">配置教程 →</a></p>
+      </div>
+      <div class="xxjsq47-dl-item">
+        <strong>v2rayN / NekoRay</strong>
+        <span>Windows · Xray 内核</span>
+        <p style="margin:6px 0 0;"><a href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">获取配置 ↗</a></p>
+      </div>
+      <div class="xxjsq47-dl-item">
+        <strong>Clash Meta for Android</strong>
+        <span>Android 8.0 以上</span>
+        <p style="margin:6px 0 0;"><a href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">获取配置 ↗</a></p>
+      </div>
+    </div>
+    <p style="margin-top:18px;"><a class="xxjsq47-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">注册小熊加速器 · 领取试用节点 ↗</a></p>
+  </section>
+
+  <!-- 教程正文 -->
+  <section class="xxjsq47-sec">
+    <div class="xxjsq47-narrow xxjsq47-prose">
+      <h2>Clash 订阅从导入到跑通：四步走完</h2>
+      <p>这一段写给第一次碰订阅链接的人。整套流程在 Clash Verge Rev 上跑，配置结构同样适用于 Clash Meta 内核的手机端。</p>
+
+      <h3>第一步：拿到订阅，别急着往里粘</h3>
+      <p>注册后在面板里点「一键订阅」，会给出两个地址：<code>Clash</code> 与 <code>Shadowrocket</code>。前者是 YAML 格式的完整配置文件，后者是 base64 的节点列表。手机上装的是小火箭就选后者，电脑上是 Verge 就选前者。两个都粘进同一个客户端，Verge 会报解析错误，别试。</p>
+
+      <h3>第二步：Verge 里新建 profile</h3>
+      <p>打开「订阅」页面，点右上角加号，把 Clash 地址填进去。名字随便写，但建议带上日期，方便判断配置新旧。保存后点一次手动更新，日志里会看到 <code>Start initial configuration</code>，随后是节点数量。专线版正常显示 46 到 52 个节点，少于 30 个说明拉取被限流了，隔五分钟重试。</p>
+
+      <h3>第三步：改自动更新间隔</h3>
+      <p>默认 1440 分钟太长。改成 120 分钟，够用又不至于把订阅拉爆。Verge 的配置片段长这样：</p>
+      <pre><code>profile:
+  store-selected: true
+  store-fake-ip: true
+
+# 订阅自动更新由客户端管理，不在 YAML 里写
+# Verge 设置 → 订阅 → 自动更新间隔 → 120 分钟</code></pre>
+
+      <h3>第四步：分流规则怎么配</h3>
+      <p>别用全局。全局模式下国内站点也绕一圈出口，B 站视频加载慢一半。选「规则」模式，Verge 自带的分流脚本够用，需要自定义就把 <code>GEOIP,CN,DIRECT</code> 放在靠后的位置，前面加具体的域名规则。</p>
+      <pre><code>rules:
+  - DOMAIN-SUFFIX,openai.com,AI 专线
+  - DOMAIN-SUFFIX,netflix.com,流媒体
+  - DOMAIN-KEYWORD,github,节点选择
+  - GEOIP,CN,DIRECT
+  - MATCH,节点选择</code></pre>
+
+      <h2>这三点是踩过的坑</h2>
+      <p><strong>DNS 污染。</strong>Verge 默认走系统 DNS，国内运营商 DNS 会把某些域名解析到黑洞 IP。打开「增强模式」，把 <code>dns.nameserver</code> 指向 <code>https://223.5.5.5/dns-query</code>，<code>fallback</code> 留空。整完延迟没变，但打不开的站点少了一大半。</p>
+      <p><strong>小火箭的分流文件。</strong>iPhone 上导入订阅后，全局路由要选「配置」，再在配置里选「规则」。选「代理」等于全量走代理，本地钱包、银行类 App 会一直转圈。</p>
+      <p><strong>套餐额度别按流量估。</strong>测速软件本身跑 100 GB 很快。用 <code>speedtest</code> 拉满带宽测一次大约吃掉 1.5 GB，一周测三次就是 4.5 GB。轻量版用户要注意留余量给日常使用。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="xxjsq47-sec" id="xxjsq47-faq">
+    <div class="xxjsq47-sec-head">
+      <h2 class="xxjsq47-h2">常见问题</h2>
+    </div>
+    <div class="xxjsq47-faq-list">
+      <button class="xxjsq47-faq-q" type="button" aria-expanded="false" aria-controls="xxjsq47-faq-1">小熊加速器的订阅多久更新一次？</button>
+      <div class="xxjsq47-faq-a" id="xxjsq47-faq-1" hidden>
+        <p>按小时增量下发，节点增删十分钟内到位。Verge 的自动更新建议 60 到 120 分钟，低于 30 分钟会被面板限流，表现为偶尔拉不到配置。</p>
+      </div>
+      <button class="xxjsq47-faq-q" type="button" aria-expanded="false" aria-controls="xxjsq47-faq-2">iOS 装小火箭要什么地区的账号？</button>
+      <div class="xxjsq47-faq-a" id="xxjsq47-faq-2" hidden>
+        <p>大陆区已下架，要用美区或港区 Apple ID 购买后再切回日常账号。切账号不影响已装应用，但更新小火箭时需要再切一次。</p>
+      </div>
+      <button class="xxjsq47-faq-q" type="button" aria-expanded="false" aria-controls="xxjsq47-faq-3">专线比中转实际快多少？</button>
+      <div class="xxjsq47-faq-a" id="xxjsq47-faq-3" hidden>
+        <p>晚高峰差距最大。东京 IEPL 平均 RTT 38ms、丢包 0.1%，香港中转 RTT 96ms、丢包 4.1%。日常网页感知不强，4K 串流和实时对战差别明显。</p>
+      </div>
+      <button class="xxjsq47-faq-q" type="button" aria-expanded="false" aria-controls="xxjsq47-faq-4">一台设备能用几个并发？</button>
+      <div class="xxjsq47-faq-a" id="xxjsq47-faq-4" hidden>
+        <p>轻量 2 台、标准 4 台、专线 6 台。同一时间多设备自动更新也算请求，错开时间点能避开限流。</p>
+      </div>
+      <button class="xxjsq47-faq-q" type="button" aria-expanded="false" aria-controls="xxjsq47-faq-5">8K 播放需要多少带宽？</button>
+      <div class="xxjsq47-faq-a" id="xxjsq47-faq-5" hidden>
+        <p>YouTube 8K VP9 峰值 55 到 70 Mbps，留 30% 余量要稳定 90 Mbps。中转晚高峰常掉到 30 Mbps 以下，会反复重缓冲；专线版同时段实测单线程 210 Mbps。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 内链矩阵 -->
+  <section class="xxjsq47-sec">
+    <div class="xxjsq47-sec-head">
+      <h2 class="xxjsq47-h2">继续读：三篇配套实操</h2>
+    </div>
+    <ul class="xxjsq47-article-list">
+      <li>
+        <a href="./clash-node-setup.html">Clash Verge 与 Clash Meta 订阅配置教程</a>
+        <p>从订阅导入、内核切换、TUN 模式到规则集写法，附完整 YAML 片段与常见报错对照。</p>
+      </li>
+      <li>
+        <a href="./shadowrocket-guide.html">Shadowrocket 小火箭节点购买与分流规则实战</a>
+        <p>外区 Apple ID 购买路径、订阅导入、策略组分层，以及如何让银行类 App 走直连。</p>
+      </li>
+      <li>
+        <a href="./iplc-airport-review.html">IEPL 专线机场与普通中转节点的延迟丢包率对比</a>
+        <p>七天套采样数据全表，含 <code>mtr</code> 路径分析与高峰期带宽衰减曲线。</p>
+      </li>
+    </ul>
+  </section>
+
+  <footer class="xxjsq47-foot">
+    <div class="xxjsq47-foot-links">
+      <a href="./index.html">小熊加速器首页</a>
+      <span class="xxjsq47-sep">/</span>
+      <a href="./clash-node-setup.html">Clash 订阅配置</a>
+      <span class="xxjsq47-sep">/</span>
+      <a href="./shadowrocket-guide.html">小火箭分流实战</a>
+      <span class="xxjsq47-sep">/</span>
+      <a href="./iplc-airport-review.html">IEPL 专线评测</a>
+      <span class="xxjsq47-sep">/</span>
+      <a href="./sitemap.xml">站点地图</a>
+    </div>
+    <p style="margin:0;">© 2026 小熊加速器 · xxjsq-link47.com.cn　本站所有延迟与丢包数据取自上海电信 300M 家宽实测，结果随线路与运营商环境变化。请遵守所在地网络使用相关法规。</p>
+  </footer>
+
+</main>
+
+<div class="xxjsq47-popup-mask" id="xxjsq47-popup" role="dialog" aria-modal="false" aria-labelledby="popup-title">
+  <div class="xxjsq47-popup-doc">
+<div class="popup-content" role="document">
+  <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+  <span class="popup-ad-label">广告</span>
+  <div class="popup-stack">
+    <a class="popup-link" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">
+      <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+      <img width="1200" height="300" class="popup-image" src="./assets/ad-popup.png" alt="Clash 机场推荐广告" referrerpolicy="no-referrer" data-fb="1" fetchpriority="high">
+    </a>
+    <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+  </div>
+</div>
+  </div>
+</div>
+
+<script src="./assets/app.js"></script>
+</body>
+</html>

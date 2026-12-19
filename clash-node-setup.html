@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clash Verge 与 Clash Meta 订阅配置教程：小熊加速器节点导入全流程</title>
+<meta name="description" content="Clash Verge Rev 与 Clash Meta 内核的订阅配置全流程：小熊加速器 Clash 节点订阅导入、TUN 模式开启、规则集写法、DNS 防污染与七类报错对照，附可直接复制的 YAML 片段。">
+<meta name="keywords" content="Clash 节点订阅,Clash Verge 教程,Clash Meta,小熊加速器,机场推荐,订阅链接配置">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://xxjsq-link47.com.cn/clash-node-setup.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Clash Verge 与 Clash Meta 订阅配置教程：小熊加速器节点导入全流程">
+<meta property="og:description" content="订阅导入、内核切换、TUN 模式、规则集与 DNS 防污染，附可复制 YAML 与报错对照表。">
+<meta property="og:url" content="https://xxjsq-link47.com.cn/clash-node-setup.html">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="icon" href="./assets/ad-popup.png">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Clash Verge 与 Clash Meta 订阅配置教程：小熊加速器节点导入全流程",
+      "description": "从订阅链接导入、内核切换、TUN 模式到规则集与 DNS 防污染的完整配置流程，含 YAML 片段与常见报错对照。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-18",
+      "dateModified": "2026-12-04",
+      "author": {
+        "@type": "Person",
+        "name": "网络运维笔记"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "小熊加速器",
+        "url": "https://xxjsq-link47.com.cn/"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://xxjsq-link47.com.cn/clash-node-setup.html"
+      },
+      "about": [
+        "Clash 节点订阅",
+        "Clash Verge",
+        "Clash Meta",
+        "小熊加速器"
+      ],
+      "proficiencyLevel": "Intermediate",
+      "keywords": "Clash 节点订阅, Clash Verge 教程, Clash Meta, 小熊加速器, 机场推荐"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "小熊加速器首页",
+          "item": "https://xxjsq-link47.com.cn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Clash 订阅配置教程",
+          "item": "https://xxjsq-link47.com.cn/clash-node-setup.html"
+        }
+      ]
+    }
+  ]
+}</script>
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<div class="xxjsq47-progress-rail"><i class="xxjsq47-progress-bar" data-xxjsq47-progress></i></div>
+
+<main class="xxjsq47-wrap">
+  <header class="xxjsq47-lead">
+    <span class="xxjsq47-kicker">客户端配置 · Clash Meta 内核</span>
+    <h1 class="xxjsq47-h1">Clash Verge 与 Clash Meta 订阅配置：小熊加速器节点从导入到跑通</h1>
+    <p class="xxjsq47-sub">
+      这篇只讲一件事：把<strong>小熊加速器</strong>的 Clash 节点订阅塞进客户端，并且让它在晚高峰不掉线。
+      涉及的内核是 Clash Meta（mihomo），客户端以 Clash Verge Rev 2.0 为准。文中所有 YAML 片段都可以直接复制。
+    </p>
+    <ul class="xxjsq47-tags">
+      <li>适用：Windows 10/11 · macOS 13+</li>
+      <li>内核：mihomo 1.18</li>
+      <li>阅读耗时：约 9 分钟</li>
+      <li>更新：2026-12-04</li>
+    </ul>
+    <div class="xxjsq47-quick">
+      <a class="xxjsq47-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">获取 Clash 节点订阅 ↗</a>
+      <a class="xxjsq47-btn xxjsq47-btn-ghost" href="./index.html">回首页看实测数据</a>
+    </div>
+  </header>
+
+  <article class="xxjsq47-narrow xxjsq47-prose">
+
+    <h2 id="xxjsq47-s1">先分清三个东西</h2>
+    <p>新手最容易在这里翻车：把客户端、内核、订阅当成同一层。实际是三层。客户端是界面，Verge 就是一个套壳；内核是真正干活的 mihomo，负责解析配置、建连、分流；订阅是服务端发给你的一份 YAML，里面写着节点和规则。</p>
+    <p>所以判断故障归属很关键。界面点不动是客户端问题，配置解析报错是内核问题，能连上但没速度是订阅或线路问题。三种故障的修法完全不同，先定位再动手。</p>
+
+    <h2 id="xxjsq47-s2">第一步：订阅链接选对格式</h2>
+    <p>登录小熊加速器面板，点「一键订阅」，会看到两个按钮。<strong>Clash</strong> 那条是标准 YAML，Verge 与 Clash Meta for Android 都用它；<strong>Shadowrocket</strong> 那条是 base64 的节点列表，只给小火箭和 Quantumult X 用。</p>
+    <p>粘错的典型症状是导入时报 <code>unsupported proxy type</code> 或者直接提示"配置格式错误"。这时候别去改设置，回去换链接就行。</p>
+    <blockquote>订阅链接里带一串 token，泄露等于别人能白用你的流量。截图分享前先把 token 抹掉。</blockquote>
+
+    <h2 id="xxjsq47-s3">第二步：Verge 里的导入动作</h2>
+    <p>打开「订阅」页面，右上角加号，粘贴地址，名字建议写成 <code>xxjsq-20261205</code> 这种带日期的格式，便于排查时确认用的是哪一版。保存后点一次手动更新。</p>
+    <p>更新成功的日志是这样的：</p>
+    <pre><code>[INFO] Start initial configuration in progress
+[INFO] Initial configuration complete, total proxy count: 48
+[INFO] Start check for update at 2026-12-05 21:14:07</code></pre>
+    <p>节点数低于 30 个基本可以断定是被限流了。小熊加速器专线版正常是 46 到 52 个，标准版 30 到 36 个。遇到这种情况隔五分钟手动点一次，别连续刷。</p>
+
+    <h2 id="xxjsq47-s4">第三步：切内核与开 TUN</h2>
+    <p>Verge 默认内核就是 mihomo，但如果你从旧版升上来，设置里可能还停在 Clash Premium。在「设置 → 内核」确认是 <code>mihomo</code>，版本 1.18 及以上。低于这个版本的 ss2022 节点会解析失败。</p>
+    <p>TUN 模式在「设置 → 网络」里开。开了以后系统代理要关掉，两个同时开会把流量过两次协议栈，语音通话和联机游戏的抖动明显上升。Windows 上 TUN 依赖虚拟网卡驱动，装完重启一次才稳。</p>
+    <pre><code># TUN 相关（Verge 界面会自动写，手改配置时注意别覆盖）
+tun:
+  enable: true
+  stack: gvisor      # 兼容性最好；追求吞吐可换 system
+  dns-hijack:
+    - any:53
+  auto-route: true
+  auto-detect-interface: true</code></pre>
+
+    <h2 id="xxjsq47-s5">第四步：DNS 防污染</h2>
+    <p>Verge 默认用系统 DNS。国内运营商 DNS 会把一部分域名解析到黑洞地址，表现是订阅正常、节点正常，但某些站点一直转圈。打开「增强模式」，填下面这段：</p>
+    <pre><code>dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://dns.google/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN</code></pre>
+    <p><code>ipv6: false</code> 这一行别删。很多家宽的 IPv6 路由质量差，开了以后首包经常超时，握手失败率上去了却不报错，只表现为"偶尔要刷新两次"。</p>
+
+    <h2 id="xxjsq47-s6">第五步：分流规则怎么写</h2>
+    <p>规则顺序决定一切。匹配是从上往下，第一条命中就停。把通用的 <code>GEOIP,CN,DIRECT</code> 放太前面，后面所有域名规则都白写；放太后面，国内站点绕出去一圈再回来。</p>
+    <p>我用的顺序是：具体域名 → 关键词 → 域名后缀 → 地理 IP → 兜底。</p>
+    <pre><code>proxy-groups:
+  - name: 节点选择
+    type: select
+    proxies: [自动选择, 东京 IEPL-01, 大阪 IEPL-02, 香港 IEPL-03]
+  - name: 自动选择
+    type: url-test
+    url: http://cp.cloudflare.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies: [东京 IEPL-01, 大阪 IEPL-02, 香港 IEPL-03, 新加坡 IPLC-04]
+  - name: AI 专线
+    type: select
+    proxies: [大阪 IEPL-02, 东京 IEPL-01]
+  - name: 流媒体
+    type: select
+    proxies: [香港 IEPL-03, 东京 IEPL-01]
+
+rules:
+  - DOMAIN-SUFFIX,openai.com,AI 专线
+  - DOMAIN-SUFFIX,anthropic.com,AI 专线
+  - DOMAIN-SUFFIX,netflix.com,流媒体
+  - DOMAIN-KEYWORD,github,节点选择
+  - DOMAIN-SUFFIX,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,节点选择</code></pre>
+    <p><code>tolerance: 50</code> 是切换阈值，单位毫秒。默认值偏小，会在两个差距 20ms 的节点之间来回跳，跳一次就有一次重连。设成 50 以后切换频率降下来，晚高峰体感更稳。</p>
+
+    <h2 id="xxjsq47-s7">常见报错对照</h2>
+    <table>
+      <thead>
+        <tr><th>报错片段</th><th>真实原因</th><th>处理</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>unsupported proxy type</code></td><td>粘了 base64 订阅</td><td>换 Clash 格式链接</td></tr>
+        <tr><td><code>yaml: line 1: did not find expected</code></td><td>链接被复制时多了空格或换行</td><td>重新复制，别用文本编辑器转存</td></tr>
+        <tr><td><code>initial proxy count: 0</code></td><td>订阅被限流或 token 失效</td><td>五分钟后重试；仍为 0 就重新登录取 token</td></tr>
+        <tr><td><code>dial tcp: i/o timeout</code></td><td>TUN 与系统代理同时开</td><td>关掉系统代理</td></tr>
+        <tr><td><code>context deadline exceeded</code></td><td>url-test 的测试地址被墙</td><td>换成 <code>cp.cloudflare.com/generate_204</code></td></tr>
+        <tr><td>能连上但速度 0.1 Mbps</td><td>连到已下线入口</td><td>手动更新订阅后重选节点</td></tr>
+        <tr><td>只有部分 App 走代理</td><td>TUN 没接管，仅系统代理生效</td><td>开 TUN，或给该 App 单独设代理</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="xxjsq47-s8">跑通之后的验证动作</h2>
+    <p>别靠"能打开网页"判断成功。做三件事：</p>
+    <ol>
+      <li>在 Verge 的「连接」页看实时连接，确认 <code>GEOIP,CN</code> 命中的流量走的是 DIRECT。</li>
+      <li>访问 <code>ip.sb</code> 确认出口 IP 与所选节点所在城市一致。东京节点显示香港 IP，说明策略组选错了。</li>
+      <li>用 <code>curl -o /dev/null -w "%{time_connect} %{speed_download}\n"</code> 打一个 50MB 的测试文件，看单线程速度是否接近套餐上限。</li>
+    </ol>
+    <p>这三步都过，配置就算结束了。晚高峰再测一次，如果 RTT 从 38ms 涨到 200ms 以上，问题在线路不在客户端，回去换节点或者看这篇 <a href="./iplc-airport-review.html">IEPL 专线与中转节点的延迟丢包对比</a>。</p>
+
+    <h2 id="xxjsq47-s9">手机端怎么办</h2>
+    <p>Android 用 Clash Meta for Android，导入方式一样，界面里叫「配置 → 从 URL 导入」。iOS 走的是另一套逻辑，见 <a href="./shadowrocket-guide.html">Shadowrocket 小火箭节点购买与分流规则实战</a>。</p>
+    <p>还有 <a href="./index.html">小熊加速器的七天实测数据</a>，包含各节点晚高峰的 RTT 与丢包原始值，配置完成后可以拿来对照。</p>
+
+    <p style="margin-top:28px;">
+      <a class="xxjsq47-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">注册小熊加速器 · 获取 Clash 节点订阅 ↗</a>
+    </p>
+  </article>
+
+  <footer class="xxjsq47-foot">
+    <div class="xxjsq47-foot-links">
+      <a href="./index.html">小熊加速器首页</a>
+      <span class="xxjsq47-sep">/</span>
+      <a href="./shadowrocket-guide.html">小火箭分流实战</a>
+      <span class="xxjsq47-sep">/</span>
+      <a href="./iplc-airport-review.html">IEPL 专线评测</a>
+      <span class="xxjsq47-sep">/</span>
+      <a href="./sitemap.xml">站点地图</a>
+    </div>
+    <p style="margin:0;">© 2026 小熊加速器 · xxjsq-link47.com.cn　配置参数基于 mihomo 1.18 与 Clash Verge Rev 2.0 实测。</p>
+  </footer>
+</main>
+
+<div class="xxjsq47-popup-mask" id="xxjsq47-popup" role="dialog" aria-modal="false" aria-labelledby="popup-title">
+  <div class="xxjsq47-popup-doc">
+<div class="popup-content" role="document">
+  <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+  <span class="popup-ad-label">广告</span>
+  <div class="popup-stack">
+    <a class="popup-link" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">
+      <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+      <img width="1200" height="300" class="popup-image" src="./assets/ad-popup.png" alt="Clash 机场推荐广告" referrerpolicy="no-referrer" data-fb="1" fetchpriority="high">
+    </a>
+    <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+  </div>
+</div>
+  </div>
+</div>
+
+<script src="./assets/app.js"></script>
+</body>
+</html>

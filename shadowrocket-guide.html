@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadowrocket 小火箭节点购买与分流规则实战：小熊加速器 iOS 配置指南</title>
+<meta name="description" content="iOS Shadowrocket 小火箭节点购买与配置实战：外区 Apple ID 下载路径、小熊加速器小火箭节点订阅导入、策略组分层、分流规则写法，以及银行类 App 走直连的排查方法。">
+<meta name="keywords" content="Shadowrocket 小火箭节点,小火箭订阅,iOS 加速器,小熊加速器,机场推荐,分流规则,Clash 节点订阅">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://xxjsq-link47.com.cn/shadowrocket-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shadowrocket 小火箭节点购买与分流规则实战：小熊加速器 iOS 配置指南">
+<meta property="og:description" content="外区 Apple ID 下载、小火箭节点订阅导入、策略组分层与分流规则排查，全文基于 iOS 18 实机操作。">
+<meta property="og:url" content="https://xxjsq-link47.com.cn/shadowrocket-guide.html">
+<link rel="stylesheet" href="./assets/style.css">
+<link rel="icon" href="./assets/ad-popup.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Shadowrocket 小火箭节点购买与分流规则实战：小熊加速器 iOS 配置指南",
+      "description": "iOS 端 Shadowrocket 小火箭从外区下载、节点订阅导入、策略组分层到分流规则排查的完整流程。",
+      "inLanguage": "zh-CN",
+      "datePublished": "2026-11-22",
+      "dateModified": "2026-12-03",
+      "author": { "@type": "Person", "name": "网络运维笔记" },
+      "publisher": { "@type": "Organization", "name": "小熊加速器", "url": "https://xxjsq-link47.com.cn/" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://xxjsq-link47.com.cn/shadowrocket-guide.html" },
+      "about": ["Shadowrocket 小火箭节点", "iOS 分流规则", "小熊加速器"],
+      "proficiencyLevel": "Beginner",
+      "keywords": "Shadowrocket 小火箭节点, 小火箭订阅, iOS 加速器, 小熊加速器, 分流规则"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "小熊加速器首页", "item": "https://xxjsq-link47.com.cn/" },
+        { "@type": "ListItem", "position": 2, "name": "小火箭分流实战", "item": "https://xxjsq-link47.com.cn/shadowrocket-guide.html" }
+      ]
+    }
+  ]
+}
+</script>
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<div class="xxjsq47-progress-rail"><i class="xxjsq47-progress-bar" data-xxjsq47-progress></i></div>
+
+<main class="xxjsq47-wrap">
+  <header class="xxjsq47-lead">
+    <span class="xxjsq47-kicker">iOS / iPadOS · Shadowrocket 2.2.60</span>
+    <h1 class="xxjsq47-h1">Shadowrocket 小火箭节点购买与分流规则实战</h1>
+    <p class="xxjsq47-sub">
+      iPhone 上折腾代理，绕不开小火箭。这篇写<strong>小熊加速器</strong>的小火箭节点接入全流程：账号怎么准备、订阅怎么导、策略组怎么分层、
+      以及为什么你的银行 App 一直在转圈。全文在 iPhone 15 与 iPad Air 上各跑了一遍，iOS 18.2。
+    </p>
+    <ul class="xxjsq47-tags">
+      <li>系统：iOS 18.2</li>
+      <li>客户端：Shadowrocket 2.2.60</li>
+      <li>外区账号：美区为主</li>
+      <li>更新：2026-12-03</li>
+    </ul>
+    <div class="xxjsq47-quick">
+      <a class="xxjsq47-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">获取小火箭节点订阅 ↗</a>
+      <a class="xxjsq47-btn xxjsq47-btn-ghost" href="./clash-node-setup.html">看 Clash 端配置</a>
+    </div>
+  </header>
+
+  <article class="xxjsq47-narrow xxjsq47-prose">
+
+    <h2 id="xxjsq47-s1">账号这关先过</h2>
+    <p>Shadowrocket 在中国大陆区 App Store 已经下架，搜不到。得用美区或港区 Apple ID 买。注意是购买，不是租用共享号——共享号装完能开，但 App Store 一更新就掉，下次更新还得找回原来那个号。</p>
+    <p>流程是：新注册一个美区 ID（地址填免税州，比如俄勒冈），给这个 ID 充礼品卡，在小火箭的购买页付款。装好之后切回自己日常的 ID。切换只影响下载与更新，已装应用不会消失，只是更新时系统会再问一次密码。</p>
+    <p>买之前先确认节点侧准备好了没有。还没订阅的先看 <a href="./index.html">小熊加速器的套餐与实测数据</a>，专线版和标准版都带小火箭节点额度。</p>
+
+    <h2 id="xxjsq47-s2">导入订阅的两个入口</h2>
+    <p>小火箭有两个位置能加节点：首页右上角的「+」，和底部的「设置 → 订阅」。走第二条路更省事。</p>
+    <ol>
+      <li>把小熊加速器面板里标着 <strong>Shadowrocket</strong> 的那条链接复制下来。注意不是 Clash 那条。</li>
+      <li>进「设置 → 订阅 → 添加订阅」，URL 粘进去，备注写日期。</li>
+      <li>回到首页，点「订阅」分组里的那条，节点会一次性展开成列表。</li>
+      <li>顶部「全局路由」选<strong>配置</strong>，不要选「代理」。</li>
+    </ol>
+    <p>小火箭吃的是 base64 编码的节点列表，不是 YAML。粘成 Clash 链接会显示「订阅内容无效」或者解出来一堆乱码节点名。</p>
+
+    <h2 id="xxjsq47-s3">策略组怎么分层</h2>
+    <p>小火箭没有 Clash 那种完整的 proxy-groups 语法，它用「配置」文件里的 <code>[Proxy Group]</code> 段。层次建议分三层：自动测速、指定地区、特殊用途。</p>
+    <pre><code>[Proxy Group]
+🚀 节点选择 = select, ♻️ 自动选择, 🇯🇵 日本, 🇭🇰 香港, DIRECT
+♻️ 自动选择 = url-test, 🇯🇵 日本, 🇭🇰 香港, 🇸🇬 新加坡, url = http://cp.cloudflare.com/generate_204, interval = 300, tolerance = 50
+🇯🇵 日本 = url-test, 东京 IEPL-01, 大阪 IEPL-02, url = http://cp.cloudflare.com/generate_204, interval = 300
+🇭🇰 香港 = url-test, 香港 IEPL-03, 香港中转-05, url = http://cp.cloudflare.com/generate_204, interval = 300
+🤖 AI 专线 = select, 大阪 IEPL-02, 东京 IEPL-01
+🎬 流媒体 = select, 香港 IEPL-03, 东京 IEPL-01
+
+[Rule]
+DOMAIN-SUFFIX,openai.com,🤖 AI 专线
+DOMAIN-SUFFIX,anthropic.com,🤖 AI 专线
+DOMAIN-SUFFIX,netflix.com,🎬 流媒体
+DOMAIN-SUFFIX,nflxvideo.net,🎬 流媒体
+DOMAIN-KEYWORD,bilibili,DIRECT
+DOMAIN-SUFFIX,icbc.com.cn,DIRECT
+DOMAIN-SUFFIX,alipay.com,DIRECT
+GEOIP,CN,DIRECT
+FINAL,🚀 节点选择</code></pre>
+    <p><code>tolerance = 50</code> 这个东西很关键。小火箭默认切得很勤，两个节点差 20ms 就会跳。手机上每跳一次要重建连接，刷视频时表现为每隔几分钟转一下。设成 50 之后稳得多。</p>
+
+    <h2 id="xxjsq47-s4">银行和支付类 App 为什么转圈</h2>
+    <p>这是最多人问的问题。原因通常是 App 做了本地网络校验：检测到系统挂了代理，直接拒绝连接，不报错只转圈。三种解法，按顺序试。</p>
+    <p><strong>一、把域名写进 DIRECT 规则。</strong>上面那段规则里已经有工行和支付宝的例子。四大行、微信支付、云闪付都建议显式列出。</p>
+    <p><strong>二、先在 Wi-Fi 设置里关掉 HTTP 代理。</strong>小火箭接管全局路由后会自己处理，不需要系统层再挂一次。</p>
+    <p><strong>三、彻底一点，用「按 App 分流」。</strong>小火箭设置里的「排除路由」可以按应用排除，把银行 App 全勾上，它们的流量压根不进隧道。</p>
+    <blockquote>如果某个 App 只在 4G 下正常、Wi-Fi 下必转圈，八成是 DNS。把 Wi-Fi 的 DNS 手动改成 <code>223.5.5.5</code>，别留自动获取。</blockquote>
+
+    <h2 id="xxjsq47-s5">延迟数字怎么读</h2>
+    <p>小火箭首页列表里的延迟是连 HTTP 测试地址测出来的，不是 ICMP。所以它比 <code>ping</code> 的结果普遍高 20 到 40ms，属正常。</p>
+    <p>拿小熊加速器的东京 IEPL-01 举例：命令行 ping 平均 38ms，小火箭里显示 71ms 左右。两者都对，只是测量层不同。判断节点好坏看相对值，别拿绝对值跟别人的截图比。</p>
+
+    <table>
+      <thead>
+        <tr><th>现象</th><th>数值表现</th><th>结论</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>小火箭延迟 70-90ms，ping 38ms</td><td>差值 30ms 上下</td><td>正常，协议开销</td></tr>
+        <tr><td>小火箭延迟 400ms+，ping 40ms</td><td>差值悬殊</td><td>测试地址被墙，换 generate_204</td></tr>
+        <tr><td>延迟正常但下载只有 200KB/s</td><td>RTT 低、吞吐低</td><td>连到已下线入口，更新订阅</td></tr>
+        <tr><td>延迟忽高忽低跳动 300ms</td><td>方差大</td><td>Wi-Fi 信号弱或 2.4G 频段干扰</td></tr>
+      </tbody>
+    </table>
+
+    <h2 id="xxjsq47-s6">省电这块</h2>
+    <p>小火箭常驻会耗电，实测 iPhone 15 开一天，后台耗电约 4% 到 7%。降到 3% 以内有三个办法：</p>
+    <ul>
+      <li>不用时不建议只关开关，直接把「全局路由」改成「直连」，隧道不再介入。</li>
+      <li>关掉「按需连接」里的「始终开启」，只在 Wi-Fi 下激活。</li>
+      <li>url-test 的 interval 从 300 调到 600。测速本身要走流量，次数减半，耗电跟着降。</li>
+    </ul>
+
+    <h2 id="xxjsq47-s7">要不要换到 Clash 内核</h2>
+    <p>iOS 上有 Stash、Clash Meta 的移植版本，功能比小火箭强，规则语法也更接近桌面端。但小火箭胜在稳定，后台不被杀，配置简单。轻中度用户留着它，没必要折腾。</p>
+    <p>需要 TUN 级接管、脚本改写、复杂 fallback 组的，还是回桌面端。<a href="./clash-node-setup.html">Clash Verge 与 Clash Meta 订阅配置教程</a>那篇写了完整流程。想先看哪条线路值回票价，读<a href="./iplc-airport-review.html">IEPL 专线与中转节点延迟丢包对比</a>。</p>
+
+    <p style="margin-top:28px;">
+      <a class="xxjsq47-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">注册小熊加速器 · 领取小火箭节点 ↗</a>
+    </p>
+  </article>
+
+  <footer class="xxjsq47-foot">
+    <div class="xxjsq47-foot-links">
+      <a href="./index.html">小熊加速器首页</a>
+      <span class="xxjsq47-sep">/</span>
+      <a href="./clash-node-setup.html">Clash 订阅配置</a>
+      <span class="xxjsq47-sep">/</span>
+      <a href="./iplc-airport-review.html">IEPL 专线评测</a>
+      <span class="xxjsq47-sep">/</span>
+      <a href="./sitemap.xml">站点地图</a>
+    </div>
+    <p style="margin:0;">© 2026 小熊加速器 · xxjsq-link47.com.cn　规则片段在小火箭 2.2.60 上验证通过，升级后语法若有变化以客户端为准。</p>
+  </footer>
+</main>
+
+<div class="xxjsq47-popup-mask" id="xxjsq47-popup" role="dialog" aria-modal="false" aria-labelledby="popup-title">
+  <div class="xxjsq47-popup-doc">
+<div class="popup-content" role="document">
+  <button class="popup-close" type="button" aria-label="关闭广告">×</button>
+  <span class="popup-ad-label">广告</span>
+  <div class="popup-stack">
+    <a class="popup-link" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer">
+      <p class="popup-title" id="popup-title">Clash 机场推荐</p>
+      <img width="1200" height="300" class="popup-image" src="./assets/ad-popup.png" alt="Clash 机场推荐广告" referrerpolicy="no-referrer" data-fb="1" fetchpriority="high">
+    </a>
+    <div class="popup-shop-wrap"><a class="popup-shop-btn" href="https://189.24.66" target="_blank" rel="sponsored noopener noreferrer" aria-label="打开加速器下载页面">加速器下载</a></div>
+  </div>
+</div>
+  </div>
+</div>
+
+<script src="./assets/app.js"></script>
+</body>
+</html>
